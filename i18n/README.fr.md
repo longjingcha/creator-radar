@@ -2,7 +2,9 @@
 
 **Langue / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-Rassemblez les nouveautés de sources publiques configurées en Chine et à l’international dans un bref quotidien. Passez moins de temps à parcourir les flux et repérez plus vite les sujets à apprendre, vérifier ou suivre.
+**Radar de contenu assisté par l’IA** · Collectez les nouveautés de plateformes publiques configurées en Chine et à l’international, filtrez les doublons et recevez un brief quotidien avec ses sources via vos outils de communication habituels pour repérer des contenus utiles et de nouvelles idées à explorer.
+
+![Creator Radar — collect, filter, and deliver.](../assets/creator-radar-banner-en.svg)
 
 Les sources configurées comprennent Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub et les flux RSS / Atom. La veille porte sur l’IA, l’automatisation, la productivité bureautique, les opportunités internationales, les projets complémentaires et les contenus pédagogiques. La production actuelle envoie le brief chinois sur WeChat. Markdown, e-mail, GitHub Pages et webhooks sont également disponibles selon la configuration.
 

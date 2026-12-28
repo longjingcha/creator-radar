@@ -2,7 +2,9 @@
 
 **언어 / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-설정한 국내외 공개 출처의 새 소식을 모아 간결한 일일 브리핑으로 제공합니다. 여러 피드를 일일이 확인하는 시간을 줄이고, 배우고 검증하고 활용할 만한 주제를 더 쉽게 찾을 수 있습니다.
+**AI 콘텐츠 레이더** · 설정한 중국 및 해외 공개 플랫폼에서 정보를 모으고 선별과 중복 제거를 거쳐 출처가 담긴 일일 브리핑을 평소 사용하는 소통 도구로 전달해, 배울 만한 콘텐츠와 다음 제작에 활용할 아이디어를 찾도록 돕습니다.
+
+![Creator Radar — collect, filter, and deliver.](../assets/creator-radar-banner-en.svg)
 
 현재 출처에는 Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub, RSS / Atom이 포함됩니다. AI 도구, 자동화, 업무 효율, 해외 기회, 부업, 교육 콘텐츠를 살펴봅니다. 현재 프로덕션 설정은 중국어 브리핑을 WeChat으로 보냅니다. 설정에 따라 Markdown, 이메일, GitHub Pages, Webhook도 사용할 수 있습니다.
 

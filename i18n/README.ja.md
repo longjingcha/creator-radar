@@ -2,7 +2,9 @@
 
 **言語 / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-設定した国内外の公開情報源から更新を集め、毎日の簡潔なブリーフィングにまとめます。複数のフィードを巡回する時間を減らし、学ぶ・検証する・活用する価値のある情報を見つけやすくします。
+**AIコンテンツレーダー** · 設定した中国国内・海外の公開プラットフォームから情報を集め、選別と重複除去を行い、出典付きの日次ブリーフィングを普段使うコミュニケーションツールへ届けることで、学ぶ価値のある内容や次の制作につながるヒントを見つけやすくします。
+
+![Creator Radar — collect, filter, and deliver.](../assets/creator-radar-banner-en.svg)
 
 現在の情報源はBilibili、Google News、GDELT、Hacker News、Reddit、Telegram、GitHub、RSS / Atomです。AIツール、自動化、オフィス効率、海外の機会、副業、知識系コンテンツに関する情報を扱います。本番ワークフローの送信先は現在WeChatです。Markdown、メール、GitHub Pages、Webhookも設定により利用できます。
 
