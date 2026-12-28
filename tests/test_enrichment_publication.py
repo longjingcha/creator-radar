@@ -177,6 +177,23 @@ def test_partial_enrichment_excludes_failures_from_digest_and_delivery(pipeline,
     orchestrator.publisher.webhook.send_failure.assert_not_awaited()
 
 
+def test_run_skips_enrichment_when_disabled(pipeline, monkeypatch):
+    orchestrator, items = pipeline
+    orchestrator.config.processing.enrichment_enabled = False
+    monkeypatch.setattr(orchestrator, "enrich_items", AsyncMock(side_effect=AssertionError("must not enrich")))
+
+    asyncio.run(orchestrator.run())
+
+    output = " ".join(orchestrator.console.file.getvalue().split())
+    assert "Background enrichment disabled" in output
+    assert "Horizon completed successfully" in output
+    summary_path, = orchestrator.storage.summaries_dir.glob("*.md")
+    summary = summary_path.read_text(encoding="utf-8")
+    assert "Original English title" in summary
+    assert "English analysis fallback." in summary
+    orchestrator.publisher.wechat.send_daily_summary.assert_awaited_once()
+
+
 def test_all_analysis_failures_abort_publication(pipeline):
     orchestrator, items = pipeline
     items[0].processing = None

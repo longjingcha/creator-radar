@@ -37,7 +37,7 @@ def test_loads_builtin_profiles():
 
 def test_from_config_resolves_workspace_profiles_without_mutating_config(tmp_path):
     source_profiles = Path(__file__).resolve().parents[1] / "profiles"
-    for profile_id in ("tech-blog", "tech-news"):
+    for profile_id in ("tech-blog", "tech-news", "ai-creator"):
         shutil.copytree(source_profiles / profile_id, tmp_path / "custom" / profile_id)
     config = Config.model_validate({
         "ai": {"provider": "openai", "model": "test", "api_key_env": "TEST_API_KEY"},
@@ -50,8 +50,8 @@ def test_from_config_resolves_workspace_profiles_without_mutating_config(tmp_pat
     registry = ProfileRegistry.from_config(config, base_dir=tmp_path)
 
     assert registry.default_profile == "tech-blog"
-    assert registry.ids == {"tech-news", "tech-blog"}
-    assert registry.digest_order(config.digest) == ["tech-news", "tech-blog"]
+    assert registry.ids == {"tech-news", "tech-blog", "ai-creator"}
+    assert registry.digest_order(config.digest) == ["tech-news", "ai-creator", "tech-blog"]
     assert config.model_dump() == original
 
 

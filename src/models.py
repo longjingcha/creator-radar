@@ -23,6 +23,7 @@ class SourceType(str, Enum):
     OSSINSIGHT = "ossinsight"
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
+    BILIBILI = "bilibili"
 
 
 class SourceDefinition(NamedTuple):
@@ -44,6 +45,7 @@ SOURCE_REGISTRY = {
     SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
+    SourceType.BILIBILI.value: SourceDefinition("bilibili"),
 }
 
 # Source types that no longer have a working scraper and are excluded from
@@ -632,6 +634,16 @@ class GoogleNewsConfig(BaseModel):
     profile: ProfileRoute = None
 
 
+class BilibiliConfig(BaseModel):
+    """Public Bilibili hot-list collector. Search and subtitles are not included."""
+
+    enabled: bool = False
+    fetch_limit: int = Field(default=20, ge=1, le=50)
+    category: Optional[str] = "bilibili-hot"
+    profile: ProfileRoute = "ai-creator"
+    snapshot_path: str = "data/bilibili_snapshots.json"
+
+
 class SourcesConfig(BaseModel):
     """All sources configuration."""
 
@@ -646,6 +658,7 @@ class SourcesConfig(BaseModel):
     ossinsight: OSSInsightConfig = Field(default_factory=OSSInsightConfig)
     gdelt: Optional[GDELTConfig] = None
     google_news: Optional[GoogleNewsConfig] = None
+    bilibili: BilibiliConfig = Field(default_factory=BilibiliConfig)
 
     def enabled_target_counts(self) -> dict[str, int]:
         """Count configured targets, not empty source sections or fetched stories."""
@@ -748,6 +761,7 @@ class ProcessingConfig(BaseModel):
 
     profiles_dir: str = "profiles"
     default_profile: str = "tech-news"
+    enrichment_enabled: bool = True
     profile_settings: Dict[str, ProfileSettingsConfig] = Field(default_factory=dict)
 
 

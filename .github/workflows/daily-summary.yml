@@ -1,0 +1,93 @@
+name: Daily Horizon Summary
+
+on:
+  schedule:
+    # 22:00 UTC = 06:00 Asia/Shanghai on the following calendar day.
+    # Hosted schedules may be delayed; this is the start time, not delivery SLA.
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: horizon-production
+  cancel-in-progress: false
+
+jobs:
+  daily-summary:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_dispatch' || vars.HORIZON_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.10'
+          python-version: '3.12'
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Check required secrets
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          WECHAT_SESSION_JSON: ${{ secrets.WECHAT_SESSION_JSON }}
+        run: |
+          test -n "$AI_API_KEY" || { echo 'Missing AI_API_KEY secret' >&2; exit 1; }
+          test -n "$WECHAT_SESSION_JSON" || { echo 'Missing WECHAT_SESSION_JSON secret' >&2; exit 1; }
+
+      - name: Restore encrypted history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .horizon-state/production.enc
+          key: horizon-state-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: horizon-state-v1-${{ github.ref_name }}-
+
+      - name: Restore WeChat session and history
+        id: restore
+        env:
+          WECHAT_SESSION_JSON: ${{ secrets.WECHAT_SESSION_JSON }}
+        run: uv run --locked python -m scripts.production restore-state
+
+      - name: Generate and deliver Chinese digest
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: uv run --locked python -m scripts.production run
+
+      - name: Encrypt updated runtime state
+        id: state
+        if: ${{ always() && steps.restore.outcome == 'success' }}
+        env:
+          WECHAT_SESSION_JSON: ${{ secrets.WECHAT_SESSION_JSON }}
+        run: uv run --locked python -m scripts.production save-state
+
+      - name: Persist encrypted runtime state
+        if: ${{ always() && steps.state.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .horizon-state/production.enc
+          key: horizon-state-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Archive generated digest and delivery receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-digest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/summaries/horizon-*.md
+            data/production-result.json
+          if-no-files-found: warn
+          retention-days: 14

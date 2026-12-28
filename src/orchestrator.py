@@ -12,7 +12,7 @@ from .cli.icons import get_icons
 from .cli.summary import RunSummary
 from .models import Config, ContentItem
 from .storage.manager import StorageManager
-from .services.publisher import DigestPublisher
+from .services.publisher import DigestPublisher, PublishedDigest
 from .scrapers.collector import FetchReport, SourceCollector, sub_source_label
 from .ai.client import AIClient, create_ai_client
 from .ai.analyzer import ContentAnalyzer
@@ -71,7 +71,9 @@ class HorizonOrchestrator:
             throttle_sec=self.config.ai.throttle_sec,
         )
 
-    async def run(self, force_hours: Optional[int] = None) -> None:
+    async def run(
+        self, force_hours: Optional[int] = None, *, date: str | None = None,
+    ) -> list[PublishedDigest]:
         """Execute the complete workflow.
 
         Args:
@@ -100,7 +102,7 @@ class HorizonOrchestrator:
 
             if not merged_items:
                 summary.finish()
-                return
+                return []
 
             analyzed_items = await self.analyze_items(merged_items)
             scored = sum(filtering.score_of(item) >= 0 for item in analyzed_items)
@@ -109,18 +111,21 @@ class HorizonOrchestrator:
             selected = await self.select_digest_items(analyzed_items)
             summary.add("Selection", f"{len(selected.items):,} selected")
             self._print_selection(selected.items)
-            enrichment = await self.enrich_items(selected.items)
-            summary.batch("Enrichment", enrichment.succeeded_count, len(selected.items))
-            if enrichment.status == "failure":
-                raise RuntimeError(
-                    f"Enrichment failed for all {len(selected.items)} selected items: "
-                    + ", ".join(enrichment.failed_ids)
-                )
+            if self.config.processing.enrichment_enabled:
+                enrichment = await self.enrich_items(selected.items)
+                summary.batch("Enrichment", enrichment.succeeded_count, len(selected.items))
+                if enrichment.status == "failure":
+                    raise RuntimeError(
+                        f"Enrichment failed for all {len(selected.items)} selected items: "
+                        + ", ".join(enrichment.failed_ids)
+                    )
+            else:
+                self.console.print("⏭ Background enrichment disabled; publishing selected items directly.")
 
             published = await self.publisher.publish(
                 selected.items,
                 total_fetched=report.total_fetched,
-                date=datetime.now(timezone.utc).date().isoformat(),
+                date=date or datetime.now(timezone.utc).date().isoformat(),
             )
             summary.publication(published)
         except Exception as exc:
@@ -129,6 +134,7 @@ class HorizonOrchestrator:
             raise
 
         summary.finish()
+        return published
 
     def _print_selection(self, items: List[ContentItem]) -> None:
         counts = Counter(f"{item.source_type.value}/{sub_source_label(item)}" for item in items)

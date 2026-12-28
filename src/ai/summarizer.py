@@ -398,6 +398,16 @@ class DailySummarizer:
         if primary_content.strip():
             lines.extend(["", primary_content])
         lines.extend(["", source_line])
+        if item.source_type.value == "bilibili":
+            if meta.get("growth_status") == "measured":
+                growth_line = (
+                    f"24h增长：播放 +{meta.get('view_count_delta', 0)}，"
+                    f"点赞 +{meta.get('favorite_count_delta', 0)}，"
+                    f"投币 +{meta.get('coin_count_delta', 0)}"
+                )
+            else:
+                growth_line = "增长追踪已记录基线；下一次每日采样后才可比较增量"
+            lines.extend(["", growth_line])
 
         if artifact:
             for block in artifact.blocks:

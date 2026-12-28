@@ -89,6 +89,7 @@ automatic matching cannot select a profile:
   "processing": {
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
+    "enrichment_enabled": true,
     "profile_settings": {
       "tech-news": {
         "threshold": 7.0,
@@ -105,6 +106,8 @@ automatic matching cannot select a profile:
 
 - `profiles_dir`: Directory containing one subdirectory per processing profile.
 - `default_profile`: ID of a profile present in `profiles_dir`.
+- `enrichment_enabled`: Set to `false` to skip background research and per-item
+  enrichment, and publish selected items using their AI analysis summaries.
 - `profile_settings`: User preferences keyed by profile ID. `threshold` accepts
   `0` through `10` or `null` for no score filter; `topic_dedup` defaults to
   `true`. Unknown profile IDs are rejected when Horizon starts.
@@ -471,6 +474,28 @@ An unknown profile ID is an error. For nested sources, set the field on the
 item-producing entry, such as an RSS feed, Reddit subreddit or user, Telegram
 channel, Bluesky user or keyword query, or OpenBB watchlist. See
 [Source Routing](profiles.md#source-routing) for validation and fallback rules.
+
+### Bilibili
+
+The built-in Bilibili source reads the public popular-video list and records
+daily view, like, coin and reply snapshots in `data/bilibili_snapshots.json`.
+After two daily observations it reports 24-hour engagement deltas. The first
+run is only a baseline; it cannot identify the fastest-growing video. Keyword
+search and subtitle collection are not included in this source.
+
+```json
+{
+  "sources": {
+    "bilibili": {
+      "enabled": true,
+      "fetch_limit": 20,
+      "category": "bilibili-hot",
+      "profile": "ai-creator",
+      "snapshot_path": "data/bilibili_snapshots.json"
+    }
+  }
+}
+```
 
 ### GitHub
 

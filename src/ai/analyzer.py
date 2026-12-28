@@ -132,6 +132,11 @@ class ContentAnalyzer:
             engagement_items.append(f"{meta['reply_count']} replies")
         if meta.get("view_count"):
             engagement_items.append(f"{meta['view_count']} views")
+        for key, label in (("view_count_delta", "views/day"), ("favorite_count_delta", "likes/day"), ("coin_count_delta", "coins/day")):
+            if meta.get(key) is not None:
+                engagement_items.append(f"{meta[key]} {label}")
+        if meta.get("growth_status") == "baseline_saved":
+            engagement_items.append("growth baseline saved; insufficient historical snapshots to rank growth")
         if meta.get("upvote_ratio"):
             engagement_items.append(f"upvote ratio: {meta['upvote_ratio']:.0%}")
         if engagement_items:

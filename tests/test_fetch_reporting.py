@@ -20,6 +20,7 @@ from src.orchestrator import HorizonOrchestrator
 from src.scrapers.base import FetchResult
 from src.scrapers.collector import FetchReport, SourceCollector, SourceFetchOutcome
 from src.scrapers.bluesky import BlueskyScraper
+from src.scrapers.bilibili import BilibiliScraper
 from src.scrapers.github import GitHubScraper
 from src.scrapers.hackernews import HackerNewsScraper
 from src.scrapers.rss import RSSScraper
@@ -89,6 +90,7 @@ def test_collector_wires_registered_sources(monkeypatch, mode, twitter) -> None:
         openbb={"watchlists": [{"name": "tech", "symbols": ["NVDA"]}]},
         gdelt={"enabled": True},
         google_news={"enabled": True},
+        bilibili={"enabled": True},
     )
 
     scrapers = dict(collector._scrapers(Mock(spec=httpx.AsyncClient)))
@@ -96,7 +98,7 @@ def test_collector_wires_registered_sources(monkeypatch, mode, twitter) -> None:
     assert len(scrapers) == len(SOURCE_REGISTRY)
     assert [type(scraper) for scraper in scrapers.values()] == [
         GitHubScraper, HackerNewsScraper, RSSScraper, RedditScraper, TelegramScraper,
-        twitter, BlueskyScraper, OpenBBScraper, GDELTScraper, GoogleNewsScraper,
+        twitter, BlueskyScraper, OpenBBScraper, GDELTScraper, GoogleNewsScraper, BilibiliScraper,
     ]
     assert scrapers["RSS Feeds"]._extractors.get("trafilatura") is not None
 

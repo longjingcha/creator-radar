@@ -14,6 +14,7 @@ from ..extractors import ExtractorRegistry
 from ..models import SOURCE_REGISTRY, Config, ContentItem, SourceType
 from .base import BaseScraper
 from .bluesky import BlueskyScraper
+from .bilibili import BilibiliScraper
 from .gdelt import GDELTScraper
 from .github import GitHubScraper
 from .google_news import GoogleNewsScraper
@@ -122,6 +123,8 @@ def sub_source_label(item: ContentItem) -> str:
             return f"search:{meta['query']}"
         if meta.get("handle"):
             return f"@{meta['handle']}"
+    if item.source_type == SourceType.BILIBILI:
+        return item.author or "Bilibili"
     if meta.get("period") and meta.get("repo"):
         return f"ossinsight:{meta.get('primary_language', 'all')}"
     for key in ("repo", "watchlist", "source_name"):
@@ -165,6 +168,8 @@ class SourceCollector:
                     yield "GDELT", GDELTScraper(source, client)
                 case SourceType.GOOGLE_NEWS:
                     yield "Google News", GoogleNewsScraper(source, client)
+                case SourceType.BILIBILI:
+                    yield "Bilibili", BilibiliScraper(source, client)
                 case _:
                     raise NotImplementedError(f"No scraper for registered source: {name}")
 
