@@ -91,7 +91,7 @@ uv run --locked python -m scripts.production run
 
 本仓库已经包含 `.github/workflows/daily-summary.yml`。初次部署或在新仓库启用时：
 
-1. 将上表中的两个 secret 和一个 variable 配置到 **Settings → Secrets and variables → Actions**。
+1. 按工作流说明，在 **Settings → Secrets and variables → Actions** 配置所需的安全项和定时开关。
 2. 在 **Actions** 选中 **Daily Horizon Summary**，点 **Run workflow** 手动运行一次。
 3. 查看步骤是否成功以及微信是否收到完整简报。确认后，每天北京时间 06:00 自动启动，无须保持个人电脑开机。
 
