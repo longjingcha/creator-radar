@@ -1,10 +1,14 @@
+<div align="center">
+
 # 🌅 Creator Radar | काम की जानकारी, सीधे आप तक
 
-**भाषा / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
+<p><strong>AI कंटेंट रडार · सार्वजनिक स्रोतों से उपयोगी जानकारी छाँटकर, स्रोतों सहित ब्रीफ़ अपने रोज़मर्रा के माध्यमों पर पाएँ।</strong></p>
 
-**AI कंटेंट रडार** · चीन और दुनिया भर के चुने हुए सार्वजनिक प्लेटफ़ॉर्म से जानकारी जुटाकर, उपयोगी सामग्री छाँटकर और दोहराव हटाकर स्रोतों सहित दैनिक ब्रीफ़ अपने रोज़मर्रा के संचार माध्यमों पर पाएँ, ताकि सीखने योग्य सामग्री और नए कंटेंट के विचार आसानी से मिलें।
+<p><img src="../assets/creator-radar-banner-en.svg" alt="Creator Radar banner" width="100%"></p>
 
-![Creator Radar — collect, filter, and deliver.](../assets/creator-radar-banner-en.svg)
+<p>भाषा / Language: <a href="../../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a></p>
+
+</div>
 
 मौजूदा स्रोतों में Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub और RSS / Atom शामिल हैं। जानकारी AI टूल, ऑटोमेशन, ऑफिस उत्पादकता, अंतरराष्ट्रीय अवसर, अतिरिक्त काम और शैक्षिक सामग्री से जुड़ी होती है। वर्तमान प्रोडक्शन सेटअप चीनी ब्रीफ़ WeChat पर भेजता है। कॉन्फ़िगरेशन के अनुसार Markdown, ईमेल, GitHub Pages और webhook भी इस्तेमाल किए जा सकते हैं।
 

@@ -1,10 +1,14 @@
+<div align="center">
+
 # 🌅 Creator Radar | Useful signals, delivered to you
 
-**Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
+<p><strong>AI-powered content radar · Turn configured public sources into a sourced daily briefing, delivered through your preferred channels.</strong></p>
 
-**AI-powered content radar** · Collect updates from configured public platforms in China and worldwide, filter and deduplicate them into a sourced daily briefing, and deliver it through your preferred communication tools so you can discover useful content and ideas worth pursuing.
+<p><img src="../assets/creator-radar-banner-en.svg" alt="Creator Radar banner" width="100%"></p>
 
-![Creator Radar: collect public sources, filter what matters, and deliver through your preferred channels.](../assets/creator-radar-banner-en.svg)
+<p>Language: <a href="../../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a></p>
+
+</div>
 
 The current source setup includes Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub, and RSS / Atom feeds. It tracks practical signals around AI tools, automation, office productivity, global opportunities, side projects, and educational content. The production workflow currently sends its Chinese briefing to WeChat. Other configurable outputs include Markdown, email, GitHub Pages, and webhooks.
 

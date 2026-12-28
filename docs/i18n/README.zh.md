@@ -1,10 +1,14 @@
+<div align="center">
+
 # 🌅 Creator Radar｜把有用信息送到你身边
 
-**语言 / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
+<p><strong>AI 创作情报雷达 · 汇集国内外公开信息，筛出有来源的创作线索，送到常用通讯工具。</strong></p>
 
-**AI 创作情报雷达** · 从国内外已配置的公开平台收集信息，自动筛选、去重并生成有来源的每日简报，送到你常用的通讯工具，帮你发现值得学习的内容和可跟进的创作机会。
+<p><img src="../assets/creator-radar-banner-zh.svg" alt="Creator Radar 中文横幅" width="100%"></p>
 
-![Creator Radar：收集国内外公开信息，筛出值得关注的内容，将简报送到常用通讯工具。](../assets/creator-radar-banner-zh.svg)
+<p>语言 / Language: <a href="../../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a></p>
+
+</div>
 
 当前来源包括 B 站、Google News、GDELT、Hacker News、Reddit、Telegram、GitHub 和 RSS / Atom。简报关注 AI 工具、自动化、办公、出海、副业和知识内容；当前生产任务会将结果发送到微信。项目也支持 Markdown、邮件、GitHub Pages 和 Webhook 等可配置出口。
 

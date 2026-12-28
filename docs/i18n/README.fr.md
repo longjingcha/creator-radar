@@ -1,10 +1,14 @@
+<div align="center">
+
 # 🌅 Creator Radar｜Les informations utiles, directement pour vous
 
-**Langue / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
+<p><strong>Radar de contenu IA · Filtrez les sources publiques et recevez un brief documenté par vos canaux habituels.</strong></p>
 
-**Radar de contenu assisté par l’IA** · Collectez les nouveautés de plateformes publiques configurées en Chine et à l’international, filtrez les doublons et recevez un brief quotidien avec ses sources via vos outils de communication habituels pour repérer des contenus utiles et de nouvelles idées à explorer.
+<p><img src="../assets/creator-radar-banner-en.svg" alt="Creator Radar banner" width="100%"></p>
 
-![Creator Radar — collect, filter, and deliver.](../assets/creator-radar-banner-en.svg)
+<p>Langue / Language: <a href="../../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a></p>
+
+</div>
 
 Les sources configurées comprennent Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub et les flux RSS / Atom. La veille porte sur l’IA, l’automatisation, la productivité bureautique, les opportunités internationales, les projets complémentaires et les contenus pédagogiques. La production actuelle envoie le brief chinois sur WeChat. Markdown, e-mail, GitHub Pages et webhooks sont également disponibles selon la configuration.
 

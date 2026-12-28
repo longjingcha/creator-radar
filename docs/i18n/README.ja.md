@@ -1,10 +1,14 @@
+<div align="center">
+
 # 🌅 Creator Radar｜役立つ情報を、あなたへ
 
-**言語 / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
+<p><strong>AIコンテンツレーダー · 国内外の公開情報を選別し、出典付きのブリーフィングを普段使うツールへ届けます。</strong></p>
 
-**AIコンテンツレーダー** · 設定した中国国内・海外の公開プラットフォームから情報を集め、選別と重複除去を行い、出典付きの日次ブリーフィングを普段使うコミュニケーションツールへ届けることで、学ぶ価値のある内容や次の制作につながるヒントを見つけやすくします。
+<p><img src="../assets/creator-radar-banner-en.svg" alt="Creator Radar banner" width="100%"></p>
 
-![Creator Radar — collect, filter, and deliver.](../assets/creator-radar-banner-en.svg)
+<p>言語 / Language: <a href="../../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a></p>
+
+</div>
 
 現在の情報源はBilibili、Google News、GDELT、Hacker News、Reddit、Telegram、GitHub、RSS / Atomです。AIツール、自動化、オフィス効率、海外の機会、副業、知識系コンテンツに関する情報を扱います。本番ワークフローの送信先は現在WeChatです。Markdown、メール、GitHub Pages、Webhookも設定により利用できます。
 

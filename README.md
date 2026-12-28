@@ -2,9 +2,11 @@
 
 # 🌅 Creator Radar
 
-<p><strong>国内外平台信息，筛成有用的创作线索，送到你常用的通讯工具。</strong></p>
+<p><strong>AI 创作情报雷达 · 汇集国内外公开信息，筛出有来源的创作线索，送到你常用的通讯工具。</strong></p>
 
-少刷信息流，也能及时发现 AI、自动化、办公、出海和内容趋势。每天用一份有来源、讲证据的简报，帮你判断下一步值得看什么、学什么、做什么。
+<p><img src="docs/assets/creator-radar-banner-zh.svg" alt="Creator Radar：收集国内外公开信息，筛选值得关注的内容，并送到常用通讯工具。" width="100%"></p>
+
+<p><strong>语言 / Language:</strong> <a href="README.md">简体中文</a> · <a href="docs/i18n/README.en.md">English</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.hi.md">हिन्दी</a> · <a href="docs/i18n/README.ko.md">한국어</a></p>
 
 [![Daily briefing](https://img.shields.io/badge/Schedule-06%3A00%20Asia%2FShanghai-blue?style=flat-square)](#运行方式)
 [![GitHub Actions](https://github.com/longjingcha/creator-radar/actions/workflows/daily-summary.yml/badge.svg?branch=main)](https://github.com/longjingcha/creator-radar/actions/workflows/daily-summary.yml)
@@ -13,12 +15,6 @@
 [工作原理](#工作原理) · [能获取什么](#能获取什么) · [安装与试跑](#安装与试跑) · [部署到 GitHub](#运行方式)
 
 </div>
-
-**语言 / Language:** [简体中文](README.md) · [English](docs/i18n/README.en.md) · [日本語](docs/i18n/README.ja.md) · [Français](docs/i18n/README.fr.md) · [हिन्दी](docs/i18n/README.hi.md) · [한국어](docs/i18n/README.ko.md)
-
-**AI 创作情报雷达** · 从国内外已配置的公开平台收集信息，自动筛选、去重并生成有来源的每日简报，送到你常用的通讯工具，帮你发现值得学习的内容和可跟进的创作机会。
-
-![Creator Radar：收集国内外公开信息，筛出值得关注的内容，将简报送到常用通讯工具。](docs/assets/creator-radar-banner-zh.svg)
 
 ## 能获取什么
 
