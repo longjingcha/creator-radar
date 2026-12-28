@@ -1,19 +1,19 @@
-# My AI Employee No. 001 | Creator Radar for 查老师并不渣
+# 🌅 Creator Radar | Useful signals, delivered to you
 
 **Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-A daily content research assistant for Bilibili creator **查老师并不渣**, focused on practical AI creation, automation, office productivity, and WorkBuddy for beginners.
+Bring updates from configured public sources into one concise daily briefing. Spend less time checking feeds and more time deciding what is useful to learn, verify, or act on.
 
-Each briefing covers three areas: AI tools and international or side-project opportunities; educational videos worth studying for their practical teaching; and Bilibili video observations with collection timestamps. It helps surface ideas to verify and develop. It does not promise viral success or treat video views as proof of creator follower growth.
+The current source setup includes Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub, and RSS / Atom feeds. It tracks practical signals around AI tools, automation, office productivity, global opportunities, side projects, and educational content. The production workflow currently sends its Chinese briefing to WeChat. Other configurable outputs include Markdown, email, GitHub Pages, and webhooks.
 
 ## How it works
 
-The radar collects candidate items from configured sources, checks them against the channel’s editorial rules, filters and deduplicates them, and prepares a Chinese briefing for WeChat. A **profile** defines what is relevant, how to assess it, and how to write up selected items. Runtime configuration defines sources and collection settings. Credentials belong in private secret settings, never in public code.
+**Collect → merge → route by topic → score and filter → write a briefing → deliver.** Editorial profiles define what to keep, how to assess it, and how to present selected items. Runtime settings control sources, time range, model, and item limit. Collected items do not automatically make the final briefing; weak or irrelevant candidates are filtered out.
 
-## Install and run
+## Install and deploy
 
-The production workflow runs on a GitHub Actions Ubuntu runner and is scheduled for 06:00 Beijing time each day. Your computer does not need to stay on. Store AI service credentials and the WeChat login session in GitHub Actions’ secure settings.
+The production workflow runs on GitHub Actions’ Ubuntu runner and is scheduled for 06:00 Beijing time every day. Your personal computer does not need to stay on. Store the AI service credential and WeChat login session in GitHub Actions secure settings; never commit credential values to a public repository.
 
-For a local Ubuntu run, install Git, Python 3.12, and `uv`, then clone this repository and run `uv sync --locked`. Copy `data/config.github.json` to the ignored local file `data/config.json`, set your AI credential in your private environment, and sign in to WeChat with `uv run horizon-wechat login`. Test the pipeline with `uv run --locked python -m scripts.production run`.
+For local Ubuntu use, install Git, Python 3.12, and `uv`; clone the repository and run `uv sync --locked`. Copy `data/config.github.json` to a private local `data/config.json`, configure your AI credential in your local environment, run `uv run horizon-wechat login`, then test with `uv run --locked python -m scripts.production run`.
 
-See the [Chinese README](../../README.md) for the full setup guide and a Chinese pipeline diagram.
+The [Chinese main README](../../README.md) has the full guide and workflow diagram.
