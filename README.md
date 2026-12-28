@@ -46,20 +46,9 @@
 
 可以把它想成一条有编辑标准的内容流水线：
 
-```mermaid
-flowchart LR
-    A[国内平台<br/>B站] --> D[采集与合并]
-    B[海外新闻与社区<br/>Google News · GDELT · Reddit · Hacker News · Telegram] --> D
-    C[订阅与开发者来源<br/>RSS · GitHub] --> D
-    D --> E[按主题分流]
-    E --> F[评分 · 阈值 · 去重]
-    F --> G[摘要 · 来源 · 风险 · 选题角度]
-    G --> H[中文简报]
-    H --> I[微信 · 其他可配置渠道]
-    J[你的关注主题与栏目规则] -. 决定收什么 .-> E
-    J -. 决定怎样判断和写作 .-> F
-    K[运行配置<br/>来源 · 时间范围 · 条数] -.-> D
-```
+![Horizon 信息处理流程（中文）：从公开来源采集，经 Profile 规则筛选后生成简报并送达通讯渠道。](docs/assets/creator-radar-principle-zh.png)
+
+图中是通用处理架构。具体平台需要有可用的公开接口、授权或适配器；Creator Radar 当前实际启用的来源和推送方式见下方列表，不代表图中所有平台都已接通。
 
 **用中文拆开讲：**
 
