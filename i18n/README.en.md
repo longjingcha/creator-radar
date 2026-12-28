@@ -10,6 +10,10 @@ The current source setup includes Bilibili, Google News, GDELT, Hacker News, Red
 
 **Collect → merge → route by topic → score and filter → write a briefing → deliver.** Editorial profiles define what to keep, how to assess it, and how to present selected items. Runtime settings control sources, time range, model, and item limit. Collected items do not automatically make the final briefing; weak or irrelevant candidates are filtered out.
 
+![Horizon information pipeline: public sources flow through profile rules and filtering into a briefing and delivery channels.](../assets/creator-radar-principle-en.png)
+
+This diagram shows the general architecture. Access to a specific platform depends on its public API, authorization, and an available adapter. See the main README for this project's currently configured sources and delivery channel.
+
 ## Install and deploy
 
 The production workflow runs on GitHub Actions’ Ubuntu runner and is scheduled for 06:00 Beijing time every day. Your personal computer does not need to stay on. Store the AI service credential and WeChat login session in GitHub Actions secure settings; never commit credential values to a public repository.

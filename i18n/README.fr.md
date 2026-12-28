@@ -10,6 +10,10 @@ Les sources configurées comprennent Bilibili, Google News, GDELT, Hacker News, 
 
 **Collecter → regrouper → classer par sujet → noter et filtrer → rédiger le brief → envoyer.** Les profils éditoriaux définissent les critères, l’évaluation et la présentation. Les paramètres d’exécution règlent les sources, la période, le modèle et le nombre d’éléments. Tout contenu collecté n’est pas nécessairement publié.
 
+![Flux d'information Horizon : les sources publiques sont filtrées selon les profils avant la création et l'envoi du brief.](../assets/creator-radar-principle-en.png)
+
+Ce schéma présente l’architecture générale. L’accès à chaque plateforme dépend de son API publique, des autorisations et d’un adaptateur disponible. Consultez le README principal en chinois pour connaître les sources et le canal de diffusion actuellement configurés.
+
 ## Installation et déploiement
 
 La tâche de production s’exécute sur un runner Ubuntu de GitHub Actions, avec un lancement planifié chaque jour à 6 h, heure de Pékin. Votre ordinateur n’a pas besoin de rester allumé. Conservez l’identifiant du service d’IA et la session WeChat dans les paramètres sécurisés de GitHub Actions ; ne publiez jamais leurs valeurs dans le dépôt.
