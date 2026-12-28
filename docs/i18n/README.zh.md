@@ -1,19 +1,19 @@
-# 我的 AI 员工 001 号｜查老师并不渣的创作雷达
+# 🌅 Creator Radar｜把有用信息送到你微信
 
 **语言 / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-这是面向 B 站 UP 主「查老师并不渣」的每日内容研究助手，服务于想学习 AI 创作、自动化、办公效率和 WorkBuddy 的零基础观众。
+每天从已配置的国内外公开来源收集信息，按你关心的主题筛选、去重和归纳，生成一份简洁的中文简报。少刷多个平台，也能发现值得核实、学习或跟进的变化。
 
-每天围绕三类线索整理简报：AI 工具、出海与副业机会；值得学习的知识类视频内容；以及带有采样时间的 B 站视频表现数据。简报帮助创作者发现值得核实和制作的选题，不预测必火内容，也不把视频播放量当作 UP 主涨粉证据。
+当前来源包括 B 站、Google News、GDELT、Hacker News、Reddit、Telegram、GitHub 和 RSS / Atom。简报关注 AI 工具、自动化、办公、出海、副业和知识内容；当前生产任务会将结果发送到微信。项目也支持 Markdown、邮件、GitHub Pages 和 Webhook 等可配置出口。
 
-## 工作原理
+## 工作方式
 
-信息源先提供候选内容；栏目规则再判断它是否适合频道、价值如何、入选后怎样组织摘要。通过筛选的内容按主题去重和数量限制整理成中文简报，再投递到微信。Profile 是编辑标准，运行配置是来源、时间窗口和数量等参数，运行凭据保存在安全配置中。
+**收集 → 合并 → 按主题分流 → 评分筛选 → 生成摘要 → 推送。**栏目规则告诉系统哪些内容值得留下、如何评估以及如何组织结果。来源、时间范围、模型和条数则由运行配置决定。采集量不等于入选量，信息不足或未达到门槛的内容不会硬凑进简报。
 
-## 运行与安装
+## 安装与部署
 
-生产任务在 GitHub Actions 的 Ubuntu runner 上按北京时间每天早上 6 点计划启动，因此不需要个人电脑保持开机。仓库所有者通过 GitHub Actions 的安全设置提供 AI 服务凭据和微信登录会话；不要将真实凭据提交到公开仓库。
+生产任务在 GitHub Actions 的 Ubuntu runner 上按北京时间每天早上 6 点计划运行，不依赖个人电脑开机。AI 服务凭据和微信登录会话通过 GitHub Actions 的安全设置提供，不提交到公开仓库。
 
-在 Ubuntu 本机运行时，准备 Git、Python 3.12 和 `uv`，克隆仓库后执行 `uv sync --locked`。接着复制 `data/config.github.json` 为本地忽略的 `data/config.json`，在本机私有环境中配置 AI 服务凭据，用 `uv run horizon-wechat login` 登录微信，再运行 `uv run --locked python -m scripts.production run` 试跑。
+Ubuntu 本机运行：准备 Git、Python 3.12 和 `uv`，克隆仓库，执行 `uv sync --locked`；把 `data/config.github.json` 复制为本地 `data/config.json`，在本机私有环境设置 AI 服务凭据；运行 `uv run horizon-wechat login` 登录微信，再运行 `uv run --locked python -m scripts.production run` 试跑。
 
-返回[中文主 README](../../README.md)查看完整配置说明和中文流程图。
+完整中文说明和工作流程图见[主 README](../../README.md)。

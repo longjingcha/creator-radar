@@ -1,19 +1,19 @@
-# Mon employé IA n° 001｜Le radar créatif de « 查老师并不渣 »
+# 🌅 Creator Radar｜Les informations utiles, directement pour vous
 
 **Langue / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-Un assistant de veille éditoriale quotidienne pour le créateur Bilibili « 查老师并不渣 ». Il rassemble des pistes utiles aux débutants en création avec l’IA, automatisation, bureautique et WorkBuddy.
+Rassemblez les nouveautés de sources publiques configurées en Chine et à l’international dans un bref quotidien. Passez moins de temps à parcourir les flux et repérez plus vite les sujets à apprendre, vérifier ou suivre.
 
-Le brief couvre trois sujets : les outils d’IA, les activités à l’international et les projets complémentaires ; les vidéos éducatives dont la pédagogie mérite d’être étudiée ; et des observations de vidéos Bilibili avec leur heure de collecte. Il aide à repérer des sujets à vérifier et à traiter. Il ne promet pas le succès viral et ne confond pas les vues d’une vidéo avec la croissance des abonnés d’un créateur.
+Les sources configurées comprennent Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub et les flux RSS / Atom. La veille porte sur l’IA, l’automatisation, la productivité bureautique, les opportunités internationales, les projets complémentaires et les contenus pédagogiques. La production actuelle envoie le brief chinois sur WeChat. Markdown, e-mail, GitHub Pages et webhooks sont également disponibles selon la configuration.
 
 ## Fonctionnement
 
-Le système collecte des contenus candidats, puis les évalue selon les règles éditoriales du projet. Les contenus retenus sont dédupliqués et limités en nombre avant d’être résumés en chinois et envoyés sur WeChat. Les profils décrivent les critères de sélection et la rédaction ; la configuration définit les sources et les paramètres d’exécution. Les identifiants restent dans des paramètres sécurisés.
+**Collecter → regrouper → classer par sujet → noter et filtrer → rédiger le brief → envoyer.** Les profils éditoriaux définissent les critères, l’évaluation et la présentation. Les paramètres d’exécution règlent les sources, la période, le modèle et le nombre d’éléments. Tout contenu collecté n’est pas nécessairement publié.
 
-## Installation et exécution
+## Installation et déploiement
 
-La tâche de production fonctionne sur un runner Ubuntu de GitHub Actions et est programmée chaque jour à 6 h, heure de Pékin. Un ordinateur personnel n’a pas besoin de rester allumé. Gardez les identifiants du service d’IA et la session WeChat dans les paramètres secrets de GitHub Actions, jamais dans les fichiers publics du dépôt.
+La tâche de production s’exécute sur un runner Ubuntu de GitHub Actions, avec un lancement planifié chaque jour à 6 h, heure de Pékin. Votre ordinateur n’a pas besoin de rester allumé. Conservez l’identifiant du service d’IA et la session WeChat dans les paramètres sécurisés de GitHub Actions ; ne publiez jamais leurs valeurs dans le dépôt.
 
-Pour exécuter le projet sur Ubuntu, installez Git, Python 3.12 et `uv`, clonez le dépôt puis lancez `uv sync --locked`. Copiez `data/config.github.json` vers `data/config.json` pour créer votre configuration locale, définissez vos identifiants d’IA dans l’environnement privé, puis connectez WeChat avec `uv run horizon-wechat login`. Lancez enfin `uv run --locked python -m scripts.production run`.
+Pour Ubuntu, installez Git, Python 3.12 et `uv`, clonez le dépôt puis lancez `uv sync --locked`. Copiez `data/config.github.json` vers un `data/config.json` local ignoré par Git, configurez l’identifiant d’IA dans votre environnement privé, connectez WeChat avec `uv run horizon-wechat login`, puis testez avec `uv run --locked python -m scripts.production run`.
 
-Consultez le [README chinois](../../README.md) pour le guide complet et son schéma explicatif en chinois.
+Le [README principal en chinois](../../README.md) contient le guide complet et le schéma du flux.
