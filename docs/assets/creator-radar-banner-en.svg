@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+  <title id="title">Creator Radar | Useful signals, ready for your day</title>
+  <desc id="desc">Public sources are collected, filtered by topic and evidence, then delivered as a briefing through configured communication channels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfaf7"/>
+      <stop offset="1" stop-color="#f0eee8"/>
+    </linearGradient>
+    <linearGradient id="radar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f73ff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#f15c3d" stop-opacity=".06"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1b2635" flood-opacity=".09"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="560" rx="24" fill="url(#bg)"/>
+  <circle cx="1340" cy="144" r="205" fill="url(#radar)"/>
+  <circle cx="1340" cy="144" r="150" fill="none" stroke="#536ff0" stroke-opacity=".18" stroke-width="1.5"/>
+  <circle cx="1340" cy="144" r="96" fill="none" stroke="#536ff0" stroke-opacity=".24" stroke-width="1.5"/>
+  <circle cx="1340" cy="144" r="42" fill="none" stroke="#f15c3d" stroke-opacity=".42" stroke-width="1.5"/>
+  <path d="M1340 144 L1478 58 A163 163 0 0 1 1492 142 Z" fill="#536ff0" fill-opacity=".1"/>
+  <circle cx="1471" cy="83" r="7" fill="#f15c3d"/>
+  <circle cx="1284" cy="62" r="5" fill="#536ff0"/>
+  <circle cx="1392" cy="216" r="6" fill="#f15c3d"/>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="76" y="56" width="218" height="34" rx="17" fill="#fff" stroke="#e2dfd7"/>
+    <circle cx="96" cy="73" r="5" fill="#f15c3d"/>
+    <text x="111" y="79" font-size="14" font-weight="700" letter-spacing="1.5" fill="#4d5868">DAILY CONTENT RADAR</text>
+
+    <text x="76" y="174" font-size="65" font-weight="750" letter-spacing="-2" fill="#182231">Creator Radar</text>
+    <text x="80" y="232" font-size="31" font-weight="650" fill="#263449">Turn global signals into useful daily briefs</text>
+    <text x="80" y="278" font-size="19" fill="#647084">Collect public sources · Filter by topic and evidence · Deliver through your preferred channels</text>
+
+    <g filter="url(#shadow)">
+      <rect x="76" y="354" width="440" height="142" rx="18" fill="#fff" stroke="#e6e3dc"/>
+      <rect x="548" y="354" width="440" height="142" rx="18" fill="#fff" stroke="#e6e3dc"/>
+      <rect x="1020" y="354" width="504" height="142" rx="18" fill="#182231"/>
+    </g>
+    <path d="M516 425 H540" stroke="#536ff0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M532 417 L544 425 L532 433" fill="none" stroke="#536ff0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M988 425 H1012" stroke="#536ff0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1004 417 L1016 425 L1004 433" fill="none" stroke="#536ff0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="110" cy="393" r="15" fill="#fff0eb"/>
+    <text x="110" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#e95839">01</text>
+    <text x="139" y="400" font-size="21" font-weight="700" fill="#182231">Collect public sources</text>
+    <text x="104" y="443" font-size="16" fill="#657185">Bilibili · Google News · GitHub · RSS · communities</text>
+    <text x="104" y="472" font-size="14" fill="#8992a0">Only enabled and reachable sources</text>
+
+    <circle cx="582" cy="393" r="15" fill="#edf0ff"/>
+    <text x="582" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#4969ed">02</text>
+    <text x="611" y="400" font-size="21" font-weight="700" fill="#182231">Filter what matters</text>
+    <text x="576" y="443" font-size="16" fill="#657185">Match topics · check evidence · score and dedupe</text>
+    <text x="576" y="472" font-size="14" fill="#8992a0">Keep sources, reasoning, and useful takeaways</text>
+
+    <circle cx="1054" cy="393" r="15" fill="#25344a"/>
+    <text x="1054" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#ff795c">03</text>
+    <text x="1083" y="400" font-size="21" font-weight="700" fill="#fff">Brief and deliver</text>
+    <text x="1048" y="443" font-size="16" fill="#e1e5ee">Scheduled delivery to your preferred channels</text>
+    <text x="1048" y="472" font-size="14" fill="#aeb8c8">Email, web pages, or webhooks by configuration</text>
+
+    <text x="76" y="533" font-size="13" fill="#8790a0">Public sources · Configurable rules · Traceable information</text>
+    <text x="1524" y="533" text-anchor="end" font-size="13" fill="#8790a0">Creator Radar</text>
+  </g>
+</svg>

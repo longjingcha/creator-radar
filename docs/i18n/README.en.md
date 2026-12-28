@@ -2,7 +2,9 @@
 
 **Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-Bring updates from configured public sources into one concise daily briefing. Spend less time checking feeds and more time deciding what is useful to learn, verify, or act on.
+**AI-powered content radar** · Collect updates from configured public platforms in China and worldwide, filter and deduplicate them into a sourced daily briefing, and deliver it through your preferred communication tools so you can discover useful content and ideas worth pursuing.
+
+![Creator Radar: collect public sources, filter what matters, and deliver through your preferred channels.](../assets/creator-radar-banner-en.svg)
 
 The current source setup includes Bilibili, Google News, GDELT, Hacker News, Reddit, Telegram, GitHub, and RSS / Atom feeds. It tracks practical signals around AI tools, automation, office productivity, global opportunities, side projects, and educational content. The production workflow currently sends its Chinese briefing to WeChat. Other configurable outputs include Markdown, email, GitHub Pages, and webhooks.
 

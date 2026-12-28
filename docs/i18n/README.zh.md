@@ -1,8 +1,10 @@
-# 🌅 Creator Radar｜把有用信息送到你微信
+# 🌅 Creator Radar｜把有用信息送到你身边
 
 **语言 / Language:** [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [한국어](README.ko.md)
 
-每天从已配置的国内外公开来源收集信息，按你关心的主题筛选、去重和归纳，生成一份简洁的中文简报。少刷多个平台，也能发现值得核实、学习或跟进的变化。
+**AI 创作情报雷达** · 从国内外已配置的公开平台收集信息，自动筛选、去重并生成有来源的每日简报，送到你常用的通讯工具，帮你发现值得学习的内容和可跟进的创作机会。
+
+![Creator Radar：收集国内外公开信息，筛出值得关注的内容，将简报送到常用通讯工具。](../assets/creator-radar-banner-zh.svg)
 
 当前来源包括 B 站、Google News、GDELT、Hacker News、Reddit、Telegram、GitHub 和 RSS / Atom。简报关注 AI 工具、自动化、办公、出海、副业和知识内容；当前生产任务会将结果发送到微信。项目也支持 Markdown、邮件、GitHub Pages 和 Webhook 等可配置出口。
 
