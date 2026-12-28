@@ -1,369 +1,165 @@
-<div align="center">
-<h1>🌅 Horizon</h1>
+# 我的 AI 员工 001 号｜查老师并不渣的创作雷达
 
-<p><strong>Enjoy the News itself. Leave others to Horizon</strong></p>
+> 把散落在全网的 AI、自动化、办公和创作者信号，整理成每天能判断、能验证、能拿来做内容的简报。
 
-<a href="https://trendshift.io/repositories/22864?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-22864" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/22864?theme=dark"/><img src="https://trendshift.io/api/badge/repositories/22864" alt="Thysrael/Horizon | Trendshift" width="250" height="55"/></picture></a>
-<a href="https://hellogithub.com/repository/Thysrael/Horizon" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=7a4b606e28e4477998d35851cf4fdddf&claim_uid=rtjnLkYT7ziQJUG" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-<br>
+我是 B 站 UP 主「查老师并不渣」，面向刚入门的小白，分享 AI 创作、办公自动化与 WorkBuddy。这个项目是我的第一位 AI 内容研究员：每天替我收集值得留意的线索，按频道定位做筛选，再把出处、判断依据和可延伸的选题方向送到微信。
 
-[![Latest release](https://img.shields.io/github/v/release/Thysrael/Horizon?label=Version&style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/releases/latest)
-[![License](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Tool uv](https://img.shields.io/badge/Tool-uv-4B275F?style=for-the-badge&logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
-[![Website](https://img.shields.io/badge/Website-Horizon-263238?style=for-the-badge&logo=homepage&logoColor=white)](https://www.horizon1123.top/)
-[![Daily](https://img.shields.io/github/actions/workflow/status/Thysrael/Horizon/deploy-docs.yml?branch=main&label=Daily&style=for-the-badge&logo=date-fns&logoColor=white)](https://thysrael.github.io/Horizon/)
-[![Commit](https://img.shields.io/github/commit-activity/m/Thysrael/Horizon?label=Commit&style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/commits/main)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/pulls)
-![Sources Welcome](https://img.shields.io/badge/sources-welcome-f97316?style=for-the-badge&logo=rss&logoColor=white)
+它不会替我决定“什么一定会火”，也不会把播放量猜成涨粉速度。它负责把值得我进一步核实和创作的材料摆到桌面上；选题与表达，最后仍由创作者把关。
 
-![Claude](https://img.shields.io/badge/Claude-f0daba?style=flat-square&logo=anthropic&logoColor=black)
-![GPT](https://img.shields.io/badge/GPT-10A37F?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIyLjI4MTkgOS44MjExYTUuOTg0NyA1Ljk4NDcgMCAwIDAtLjUxNTctNC45MTA4IDYuMDQ2MiA2LjA0NjIgMCAwIDAtNi41MDk4LTIuOUE2LjA2NTEgNi4wNjUxIDAgMCAwIDQuOTgwNyA0LjE4MThhNS45ODQ3IDUuOTg0NyAwIDAgMC0zLjk5NzcgMi45IDYuMDQ2MiA2LjA0NjIgMCAwIDAgLjc0MjcgNy4wOTY2IDUuOTggNS45OCAwIDAgMCAuNTExIDQuOTEwNyA2LjA1MSA2LjA1MSAwIDAgMCA2LjUxNDYgMi45MDAxQTUuOTg0NyA1Ljk4NDcgMCAwIDAgMTMuMjU5OSAyNGE2LjA1NTcgNi4wNTU3IDAgMCAwIDUuNzcxOC00LjIwNTggNS45ODk0IDUuOTg5NCAwIDAgMCAzLjk5NzctMi45MDAxIDYuMDU1NyA2LjA1NTcgMCAwIDAtLjc0NzUtNy4wNzI5em0tOS4wMjIgMTIuNjA4MWE0LjQ3NTUgNC40NzU1IDAgMCAxLTIuODc2NC0xLjA0MDhsLjE0MTktLjA4MDQgNC43NzgzLTIuNzU4MmEuNzk0OC43OTQ4IDAgMCAwIC4zOTI3LS42ODEzdi02LjczNjlsMi4wMiAxLjE2ODZhLjA3MS4wNzEgMCAwIDEgLjAzOC4wNTJ2NS41ODI2YTQuNTA0IDQuNTA0IDAgMCAxLTQuNDk0NSA0LjQ5NDR6bS05LjY2MDctNC4xMjU0YTQuNDcwOCA0LjQ3MDggMCAwIDEtLjUzNDYtMy4wMTM3bC4xNDIuMDg1MiA0Ljc4MyAyLjc1ODJhLjc3MTIuNzcxMiAwIDAgMCAuNzgwNiAwbDUuODQyOC0zLjM2ODV2Mi4zMzI0YS4wODA0LjA4MDQgMCAwIDEtLjAzMzIuMDYxNUw5Ljc0IDE5Ljk1MDJhNC40OTkyIDQuNDk5MiAwIDAgMS02LjE0MDgtMS42NDY0ek0yLjM0MDggNy44OTU2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY1NS0xLjk3MjhWMTEuNmEuNzY2NC43NjY0IDAgMCAwIC4zODc5LjY3NjVsNS44MTQ0IDMuMzU0My0yLjAyMDEgMS4xNjg1YS4wNzU3LjA3NTcgMCAwIDEtLjA3MSAwbC00LjgzMDMtMi43ODY1QTQuNTA0IDQuNTA0IDAgMCAxIDIuMzQwOCA3Ljg3MnptMTYuNTk2MyAzLjg1NThMMTMuMTAzOCA4LjM2NCAxNS4xMTkyIDcuMmEuMDc1Ny4wNzU3IDAgMCAxIC4wNzEgMGw0LjgzMDMgMi43OTEzYTQuNDk0NCA0LjQ5NDQgMCAwIDEtLjY3NjUgOC4xMDQydi01LjY3NzJhLjc5Ljc5IDAgMCAwLS40MDctLjY2N3ptMi4wMTA3LTMuMDIzMWwtLjE0Mi0uMDg1Mi00Ljc3MzUtMi43ODE4YS43NzU5Ljc3NTkgMCAwIDAtLjc4NTQgMEw5LjQwOSA5LjIyOTdWNi44OTc0YS4wNjYyLjA2NjIgMCAwIDEgLjAyODQtLjA2MTVsNC44MzAzLTIuNzg2NmE0LjQ5OTIgNC40OTkyIDAgMCAxIDYuNjgwMiA0LjY2ek04LjMwNjUgMTIuODYzbC0yLjAyLTEuMTYzOGEuMDgwNC4wODA0IDAgMCAxLS4wMzgtLjA1NjdWNi4wNzQyYTQuNDk5MiA0LjQ5OTIgMCAwIDEgNy4zNzU3LTMuNDUzN2wtLjE0Mi4wODA1TDguNzA0IDUuNDU5YS43OTQ4Ljc5NDggMCAwIDAtLjM5MjcuNjgxM3ptMS4wOTc2LTIuMzY1NGwyLjYwMi0xLjQ5OTggMi42MDY5IDEuNDk5OHYyLjk5OTRsLTIuNTk3NCAxLjQ5OTctMi42MDY3LTEuNDk5N1oiLz48L3N2Zz4=)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![DeepSeek](https://img.shields.io/badge/DeepSeek-0A6DC2?style=flat-square&logo=deepseek&logoColor=white)
-![Doubao](https://img.shields.io/badge/Doubao-00D6C2?style=flat-square&logo=bytedance&logoColor=white)
-![MiniMax](https://img.shields.io/badge/MiniMax-FF6F00?style=flat-square&logo=minimax&logoColor=white)
-![OpenClaw](https://img.shields.io/badge/OpenClaw-C83232?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDE2IDE2IiBhcmlhLWxhYmVsPSJQaXhlbCBsb2JzdGVyIj4KICA8cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9Im5vbmUiLz4KICAKICA8ZyBmaWxsPSIjM2EwYTBkIj4KICAgIDxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjMiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjQiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjQiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSI1IiB5PSIyIiB3aWR0aD0iNiIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIxMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMTIiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIzIi8+CiAgICA8cmVjdCB4PSI1IiB5PSIxMSIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNSIgeT0iMTQiIHdpZHRoPSI2IiBoZWlnaHQ9IjEiLz4KICA8L2c+CgogIAogIDxnIGZpbGw9IiNmZjRmNDAiPgogICAgPHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjgiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjMiIHk9IjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIzIiB5PSI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNCIgeT0iOCIgd2lkdGg9IjgiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNSIgeT0iMTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iNCIgaGVpZ2h0PSIxIi8+CiAgPC9nPgoKICAKICA8ZyBmaWxsPSIjZmY3NzVmIj4KICAgIDxyZWN0IHg9IjEiIHk9IjYiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjEzIiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICA8L2c+CgogIAogIDxnIGZpbGw9IiMwODEwMTYiPgogICAgPHJlY3QgeD0iNiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iOSIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogIDwvZz4KICA8ZyBmaWxsPSIjZjVmYmZmIj4KICAgIDxyZWN0IHg9IjYiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICA8L2c+Cjwvc3ZnPgoK)
-![Ollama](https://img.shields.io/badge/Ollama-FFFFFF?style=flat-square&logo=Ollama&logoColor=black)
+## 每天交付什么
 
-📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 构建你专属的 AI 新闻雷达
+每期围绕三件事，面向零基础观众和实际创作场景：
 
-[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Groups](#community)
+1. **国内机会与对比**：观察 AI 工具、出海与副业案例，说明适合谁、启动成本或门槛、信息依据和主要风险。
+2. **B 站优质内容观察**：从公开作品中看实操步骤、论据是否清楚、讲解结构和公开互动反馈，提炼可学习的内容方法。也会关注秋芝、鱼皮、花叔 v、林粒粒呀、技术爬爬虾等参考创作者的公开内容。
+3. **增长中的视频线索**：记录视频标题、作者、发布时间以及采集到的播放和互动数据。B 站榜单或单条视频播放变化不等于 UP 主涨粉；只有拿到可比较的账号粉丝历史快照，才谈涨粉速度。
 
-**English** · [简体中文](docs/i18n/README.zh.md) · [日本語](docs/i18n/README.ja.md) · [Français](docs/i18n/README.fr.md)
+最后会把内容压成适合微信阅读的中文简报。配置的单期上限是 20 条，实际条数由当天采集结果和筛选阈值共同决定，不保证每天凑满条数。
 
-</div>
+## 它是怎么工作的
 
-## Screenshots
+可以把它想成一条有编辑标准的内容流水线：
 
-<table>
-<tr>
-<td width="50%">
-<p align="center"><strong>Ranked Daily Briefing</strong></p>
-<img src="docs/assets/overview_en.png" alt="Daily Overview" />
-</td>
-<td width="50%">
-<p align="center"><strong>Context, Summary & Discussion</strong></p>
-<img src="docs/assets/one_news_en.png" alt="News Detail" />
-</td>
-</tr>
-</table>
+```mermaid
+flowchart LR
+    A[信息源<br/>新闻 · 社区 · RSS · B站] --> B[采集与合并<br/>抓取近24小时内容 · 合并重复链接]
+    B --> C[分到选题栏目<br/>AI 创作雷达 / 科技等]
+    C --> D[分析与筛选<br/>频道匹配 · 价值评分 · 阈值 · 去重]
+    D --> E[补充与组织<br/>按栏目提示词生成摘要和判断]
+    E --> F[生成中文简报<br/>最多20条]
+    F --> G[微信推送]
+    C -. 栏目标准 .-> H[Profile 编辑规则]
+    H -. 判断标准与写作结构 .-> D
+    H -. 判断标准与写作结构 .-> E
+    I[运行配置<br/>来源 · 时间窗 · 模型 · 阈值 · 条数] -. 参数 .-> B
+    I -. 参数 .-> D
+    I -. 参数 .-> F
+```
 
-<details>
-<summary><strong>More Screenshots</strong></summary>
-<br>
-<table>
-<tr>
-<td width="50%" valign="top">
-<p align="center"><strong>Terminal Output</strong></p>
-<img src="docs/assets/terminal_log.png" alt="Terminal Output" />
-</td>
-<td width="50%" valign="top">
-<p align="center"><strong>Feishu Notification</strong></p>
-<img src="docs/assets/feishu_en.png" alt="Feishu Notification" />
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<p align="center"><strong>Email Delivery</strong></p>
-<img src="docs/assets/email.png" alt="Email Delivery" />
-</td>
-<td width="50%" valign="top">
-<p align="center"><strong>WeChat Delivery</strong></p>
-<img src="docs/assets/wechat.jpg" alt="Horizon briefing header, overview, and details in WeChat" />
-</td>
-</tr>
-</table>
-</details>
+**用中文拆开讲：**
 
-## What's New
+- **信息源**是雷达的耳朵：从 RSS、新闻与社区等已配置来源收集候选内容。当前频道配置也读取 B 站热门视频；来源是否有内容、能否访问，会影响当天收到什么。
+- **采集与合并**把时间窗内的线索放进同一批候选，并处理重复项。采到了，只说明“看见了”，还不代表它会进简报。
+- **Profile（栏目规则）**像编辑部的选题标准，回答三件事：这条内容和频道是否有关？按什么标准评价？入选后要写哪些信息？`profiles/ai-creator/` 负责 AI 创作者方向的匹配、分析和成稿要求。
+- **分析与筛选**按栏目规则判断相关性和价值，再应用分数门槛、主题去重和总条数上限。因此，“采集 44 条、最后没有入选”是可能的：候选并没有消失，而是没有通过当前标准；也可能是某个来源当天没有返回有效内容。
+- **补充与成稿**只对留下的条目组织摘要与背景。需要额外查证的内容，要看相应栏目是否启用了补充工具；不能把未查到的细节写成事实。
+- **投递**把简报送到微信，同时在 GitHub Actions 的运行产物中留存本次报告。密钥与微信会话用于运行，不应写入 README、代码或公开日志。
 
-<!-- whats-new:start -->
-- **[v2.0.0: Custom Profiles](https://github.com/Thysrael/Horizon/releases/tag/v2.0.0)**
-<!-- whats-new:end -->
+**三种配置各管一段：**`profiles/ai-creator/` 写“怎样选、怎样判断、怎样表达”；`data/config.github.json` 写“从哪里收、用什么模型、时间范围和数量上限”；GitHub Actions Secrets 放 API 密钥与微信会话。规则、参数和凭据分开管理，换选题标准不用把密钥写进代码。
 
-[All releases →](https://github.com/Thysrael/Horizon/releases) · [Changelog](CHANGELOG.md)
+## 运行方式
 
-## Why Horizon?
+这个仓库的生产任务跑在 GitHub 提供的 Ubuntu runner 上，不依赖个人电脑开机。工作流计划在**北京时间每天 06:00**启动；GitHub Actions 的排队可能让实际启动晚一些。
 
-Good reads are scattered across feeds, forums, and timelines, while your attention is finite. Horizon collects, filters, and deduplicates them, then brings the worthwhile ones to you with context and community discussion.
+在仓库 **Settings → Secrets and variables → Actions** 中配置：
 
-Your taste shapes both what you read and what you want out of it. Breaking news calls for "why it matters"; an engineering deep dive calls for "what I can use." Horizon's **Processing Profiles** give each kind of content its own scoring rubric and output structure, so your daily briefing reads like it was handpicked for you.
+| 类型 | 名称 | 用途 |
+| --- | --- | --- |
+| Repository secret | `AI_API_KEY` | 调用已配置的 AI 服务 |
+| Repository secret | `WECHAT_SESSION_JSON` | 让工作流使用已登录的微信会话 |
+| Actions variable | `HORIZON_ENABLED` | 设为 `true` 后启用每日定时运行 |
 
-- **📡 Bring Your Sources Together** — Follow RSS, Hacker News, Reddit, Telegram, X, GitHub, financial news, and more in one place.
-- **🎯 Decide What's Worth Reading** — Define custom 0–10 rubrics with profiles, set individual score cutoffs, and merge repeated coverage per profile.
-- **🧩 Give Every Read the Right Treatment** — Customize summaries, background, solutions, or takeaways with plain Markdown prompts and JSON block definitions.
-- **💬 Go Beyond the Headline** — Pull in past-briefing context (`history_search`), web background, and community discussion where they add clarity.
-- **⚖️ Make Room for All Your Interests** — Cap total digest length and per-category or per-profile quotas so one noisy topic doesn't crowd out the rest.
-- **📬 Read Where You Already Are** — Generate multilingual Markdown briefings, publish to GitHub Pages, or push to email, WeChat, and webhooks.
+这三个值只填在 GitHub 对应的 Secrets/Variables 表单里。不要把真实值贴到 README、提交记录、Issue 或 Actions 命令行；示例和日志也只保留变量名。公开仓库的代码与 Actions 日志可能被任何人查看。
 
-### One Briefing, Different Ways to Read
+## 安装与试跑
 
-A profile is a reusable set of editorial rules: **what belongs, what's worth keeping, and what to write.**
+### Ubuntu / 本机手动运行
 
-| What you follow | Built-in profile | What you get |
-|---|---|---|
-| Technology news | `tech-news` | Concrete events and background, with past coverage, impact, and community discussion when useful |
-| Engineering deep dives | `tech-blog` | Problem background, solution, and transferable takeaways |
-| Financial news | `finance-news` | Market/company summary and background, with direct impact when useful |
-| AI creator material | `ai-creator` | Summary, with timely hooks and content angles when useful |
-| Flight simulation | `flightsim-news` | Releases and background, with what it means for simmers and community discussion |
-
-Pin a profile to a source, pass a candidate list, or let AI choose automatically. Want your own criteria? Copy a profile folder and edit Markdown—no Python changes required. [Customize a profile →](docs/profiles.md)
-
-## How It Works
-
-![Horizon architecture: ten sources feed a profile-driven pipeline with history and web search tools, delivering to Markdown, Pages, email, WeChat, and webhooks.](docs/assets/architecture.svg)
-
-**Profiles define editorial treatment; `config.json` holds your personal preferences.** Each collected item routes to one profile, goes through scoring, threshold filtering, topic deduplication, and quota balancing, and is then enriched into localized blocks grouped by profile. Run the full pipeline via the CLI, or invoke individual stages from an AI assistant via [MCP](src/mcp/README.md) ([client setup](src/mcp/integration.md)).
-
-### Supported Sources
-
-| Source | What it fetches | Comments |
-|--------|----------------|----------|
-| **Hacker News** | Top stories by score | Yes (top N comments) |
-| **RSS / Atom** | Any RSS or Atom feed (with optional full-text extraction) | — |
-| **Reddit** | Subreddits + user posts | Yes (top N comments) |
-| **Telegram** | Public channel messages | — |
-| **Twitter / X** | User timelines (Apify or [Playwright](docs/twitter-cookies.md)); keyword searches (Apify only) | Top N replies (Apify only) |
-| **Bluesky** | Public user feeds and keyword search (no login) | — |
-| **GitHub** | User events, repo releases & Trending | — |
-| **OpenBB** | Financial company news by watchlist/provider | — |
-| **GDELT** | News matching a search query | — |
-| **Google News** | News search via RSS | — |
-
-### Delivery Channels
-
-| Channel | What it does |
-|---------|--------------|
-| **Markdown Archive** | Writes localized daily briefings to `data/summaries/` |
-| **GitHub Pages Daily Site** | Copies generated Markdown into `docs/` so GitHub Pages publishes a daily-updated briefing site |
-| **Email Subscription** | Sends briefings to subscribers and handles subscribe/unsubscribe mail via SMTP/IMAP |
-| **Webhook Notification** | Pushes success or failure cards to Feishu/Lark, DingTalk, Slack, Discord, or custom endpoints |
-| **WeChat Notification** | Delivers briefings through iLink Bot after QR login and an initial message from you (WeChat reply limits apply) |
-
-## Quick Start
-
-### Option A: Set Up with an AI Assistant (Agent Skill)
-
-With Node.js 22.20+, install the Horizon skill for Claude Code, Codex, OpenCode, or OpenClaw:
+准备 Git、Python 3.12 和 [`uv`](https://docs.astral.sh/uv/)，然后：
 
 ```bash
-npx skills add Thysrael/Horizon --skill horizon -g
+git clone https://github.com/longjingcha/creator-radar.git
+cd creator-radar
+uv sync --locked
 ```
 
-[Setup and usage](docs/agent-skill.md) · [Download Skill ZIP](https://thysrael.github.io/Horizon/downloads/horizon-skill.zip)
-
-Then ask your assistant to install Horizon, configure your sources, or draft a custom profile.
-
-### Option B: CLI in 3 Steps
-
-**1. Install** (Python 3.11.5+, [`uv`](https://github.com/astral-sh/uv) recommended)
+本地登录工具会读取 `data/config.json`。生产模板已经在仓库中，可以先复制为本机配置：
 
 ```bash
-git clone https://github.com/Thysrael/Horizon.git
-cd Horizon
-uv sync
+cp data/config.github.json data/config.json
 ```
 
-**2. Configure**
+把 `AI_API_KEY` 设为当前终端或本机私有 `.env` 文件中的环境变量；本地微信首次使用时运行登录命令并按提示扫码：
 
 ```bash
-uv run horizon-wizard
+uv run horizon-wechat login
+uv run horizon-wechat status --refresh
+uv run horizon-wechat test --lang zh
 ```
 
-The interactive wizard asks about your interests (e.g. `"LLM inference"`, `"嵌入式"`, `"web security"`) and generates `data/config.json`. Eligible ChatGPT subscribers can choose `openai-chatgpt` via [Sign in with ChatGPT](docs/chatgpt.md) without an OpenAI API key. See [Interactive Wizard](docs/configuration.md#interactive-wizard) for options.
-
-**3. Run**
+二维码登录后按提示给微信机器人发一条消息，再检查 `status`。登录会话保存在 `data/wechat_session.json`，此文件已加入 `.gitignore`，不要取消忽略或提交它。微信测试确认送达后，才试跑完整简报：
 
 ```bash
-uv run horizon [OPTIONS]
+uv run --locked python -m scripts.production run
 ```
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `--hours N` | `24` | Fetch from last N hours |
-| `-d`, `--data-dir PATH` | `data` | State directory (summaries, subscribers, and default `<data-dir>/config.json`) |
-| `-c`, `--config PATH` | `<data-dir>/config.json` | Config file path (without changing the state directory) |
-| `-l`, `--log-level LEVEL` | `WARNING` | Logging level (`DEBUG`/`INFO`/`WARNING`/`ERROR`/`CRITICAL`) |
+### GitHub Actions 定时推送
 
-Generated briefings are saved to `data/summaries/` (or `<data-dir>/summaries/`). See [Configuration Paths](docs/configuration.md#configuration-paths) for custom path setups. To schedule automated runs with GitHub Actions, configure and rename [`.github/workflows/daily-summary.yml.disabled`](.github/workflows/daily-summary.yml.disabled) to `daily-summary.yml`.
+本仓库已经包含 `.github/workflows/daily-summary.yml`。初次部署或在新仓库启用时：
 
-<details>
-<summary><strong>Docker & Optional Extras (OpenBB, pip, Dev)</strong></summary>
+1. 将上表中的两个 secret 和一个 variable 配置到 **Settings → Secrets and variables → Actions**。
+2. 在 **Actions** 选中 **Daily Horizon Summary**，点 **Run workflow** 手动运行一次。
+3. 查看步骤是否成功以及微信是否收到完整简报。确认后，每天北京时间 06:00 自动启动，无须保持个人电脑开机。
 
-**Docker**
+工作流先取回加密的运行状态，再采集、分析、生成和推送；成功后保存更新过的加密状态。日志只应记录处理结果，不应打印密钥或完整会话。运行失败时在 Actions 对应的 run 中查看哪一步报错；定时任务是否实际启动也以 Actions 记录为准。
 
-```bash
-git clone https://github.com/Thysrael/Horizon.git
-cd Horizon
+## 调整自己的选题雷达
 
-# Optional: build with comma-separated extras before the first run
-docker compose build --build-arg EXTRAS=openbb horizon
+### 改栏目判断标准
 
-# Run
-docker compose run --rm horizon [OPTIONS]
+编辑 `profiles/ai-creator/` 下的栏目文件：
+
+- `match.md`：说明什么内容适合零基础 AI 创作频道、什么内容不适合。
+- `analysis.md`：规定如何看实用性、证据、成本、风险和观众匹配度。
+- `profile.json`：声明输出模块以及每个模块可用的工具。
+- `enrichment.md`：规定入选后怎样写摘要和选题提示。
+
+改完以后先手动运行并读一遍报告，确认规则确实产生了预期结果。若采集不少而入选很少，检查内容匹配条件、各 Profile 的分数阈值和当天来源质量，再决定要不要调整。
+
+### 改来源或数量
+
+在 `data/config.github.json` 中调整来源开关、`collection.time_window_hours`、`digest.max_items` 和 `processing.profile_settings`。这个文件是生产配置的一部分，可以提交不含密钥的配置变更；API key 与会话仍只放 Secrets。修改公开 RSS、搜索词和来源前也检查 URL、查询内容没有嵌入私人 token。
+
+## 证据与判断边界
+
+- 报告提供线索、公开来源和可复核的数据时间，不把推测包装成事实。
+- B 站公开热度是作品表现的观测值，不等于创作者涨粉；跨期数据不齐时不做涨粉速度排名。
+- 评分与去重用于缩小人工阅读范围，不是对内容真伪或商业收益的保证。涉及成本、合规或收益的建议，需要再核对原始来源和适用条件。
+- 来源可能限流、下线或只返回部分内容；“采集完成”不等于所有平台都完整可用。
+
+## 简介 · About
+
+### 中文
+
+「我的 AI 员工 001 号」是查老师并不渣的每日创作雷达，面向零基础学习者，聚焦 AI 创作、自动化、办公效率和 WorkBuddy。它筛选国内机会、观察 B 站实操内容、记录视频增长数据，并把带有来源和判断依据的选题线索送到微信。
+
+### English
+
+**My AI Employee No. 001** is a creator research radar for *查老师并不渣*. It tracks practical AI creation, automation, office productivity, and Bilibili videos for beginners, then sends a source-backed Chinese briefing to WeChat.
+
+### 日本語
+
+**私のAI社員001号**は、Bilibiliクリエイター「查老师并不渣」のための制作リサーチレーダーです。初心者向けのAI活用、自動化、オフィス効率化、動画トレンドを調べ、出典付きの中国語ブリーフィングをWeChatに届けます。
+
+### Français
+
+**Mon employé IA n° 001** est le radar éditorial de *查老师并不渣*. Il repère des usages concrets de l’IA, de l’automatisation et des outils bureautiques pour débutants, observe les vidéos Bilibili et envoie sur WeChat un brief en chinois avec ses sources.
+
+### हिन्दी · Hindi
+
+**मेरा AI कर्मचारी नंबर 001** Bilibili क्रिएटर *查老师并不渣* के लिए एक कंटेंट रिसर्च रडार है। यह शुरुआती लोगों के लिए AI क्रिएशन, ऑटोमेशन, ऑफिस उत्पादकता और वीडियो ट्रेंड्स पर नज़र रखता है, फिर स्रोतों के साथ चीनी ब्रीफ़ WeChat पर भेजता है।
+
+### 한국어 · Korean
+
+**나의 AI 직원 001호**는 Bilibili 크리에이터 *查老师并不渣*를 위한 콘텐츠 리서치 레이더입니다. 초보자를 위한 AI 창작, 자동화, 업무 생산성과 영상 트렌드를 살펴보고 출처가 포함된 중국어 브리핑을 WeChat으로 보냅니다.
+
+## 项目结构
+
+```text
+profiles/ai-creator/              # 频道栏目规则
+data/config.github.json           # GitHub Actions 使用的生产参数
+.github/workflows/daily-summary.yml # 每日 06:00（北京时间）任务
+scripts/production.py             # 生产运行、加密状态恢复与保存
 ```
 
-Full-text extraction with `trafilatura` is included in the base install. The `twitter` extra requires a Playwright browser and system packages not installed in the default `Dockerfile`.
-
-**Optional Python Extras & `pip`**
-
-```bash
-# OpenBB financial-news source
-uv sync --extra openbb
-
-# If openbb pulls packages without prebuilt wheels on your machine:
-uv pip install --only-binary=:all: openbb openbb-benzinga
-
-# Test & development dependencies (pytest)
-uv sync --extra dev
-
-# Editable install with pip
-pip install -e .
-```
-
-</details>
-
-<details>
-<summary><strong>Manual Configuration & Balanced Digest Example</strong></summary>
-
-```bash
-cp .env.example .env                          # Add your API keys
-cp data/config.example.json data/config.json  # Customize your sources
-```
-
-Minimal `data/config.json`:
-
-```jsonc
-{
-  "ai": {
-    "provider": "openai",
-    "model": "gpt-5.6-sol",
-    "api_key_env": "OPENAI_API_KEY"
-  },
-  "sources": {
-    "rss": [
-      {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
-        "profile": "tech-news"
-      }
-    ]
-  },
-  "processing": {
-    "profiles_dir": "profiles",
-    "default_profile": "tech-news",
-    "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
-        "topic_dedup": true
-      }
-    }
-  }
-}
-```
-
-- `api_key_env` is the **name** of an environment variable, not the secret itself. Put the real key in `.env` (e.g. `OPENAI_API_KEY=sk-your-key`). For Gemini, set `"provider": "gemini"`, `"model": "gemini-3.6-flash"`, and `"api_key_env": "GOOGLE_API_KEY"`.
-- Any string in `data/config.json` can reference environment variables via `${VAR_NAME}` (useful for `ai.base_url`, private RSS URLs, webhook endpoints, or custom headers).
-- Set `"profile"` on a source to use it directly, omit it (or set `"auto"`) to match against all profiles, or pass an array like `["tech-news", "finance-news"]` to match among selected candidates.
-
-**Balanced digest quotas (optional):** cap total items and prevent a single high-volume category or profile from dominating the briefing (applied after profile filtering and before enrichment):
-
-```jsonc
-{
-  "digest": {
-    "max_items": 20,
-    "category_groups": {
-      "ai": {
-        "limit": 5,
-        "categories": ["ai-news", "ai-tools", "machine-learning"]
-      },
-      "finance": {
-        "limit": 5,
-        "categories": ["finance", "business", "equities"]
-      }
-    },
-    "default_group": "other",
-    "default_group_limit": 3
-  }
-}
-```
-
-For the full reference, see the [Configuration Guide](docs/configuration.md).
-
-</details>
-
-## Documentation
-
-| Guide | Description |
-|-------|-------------|
-| [Configuration](docs/configuration.md) | AI providers, model fallback, sources, profiles, quotas, email, webhook, WeChat, Pages, and MCP setup |
-| [Processing Profiles](docs/profiles.md) | Built-in profiles, custom prompts, routing rules, runtime preferences, blocks, and tools |
-| [Upgrading to 2.0](docs/upgrading.md) | Step-by-step migration guide from pre-profile (`1.x`) configurations |
-| [Scoring](docs/scoring.md) | How Horizon evaluates and ranks items on a 0–10 scale |
-| [Scrapers](docs/scrapers.md) | Source scraper details and extension notes |
-| [Twitter / X Cookie Guide](docs/twitter-cookies.md) | Fetch user timelines with Playwright and a logged-in X account, without Apify fees |
-| [Extractors](docs/extractors.md) | Full-text article extraction (`trafilatura`, Firecrawl, Outcrawl, SpecStream) |
-| [MCP Tools](src/mcp/README.md) | Tool reference for MCP-compatible clients |
-| [Agent Skill](docs/agent-skill.md) | Use an AI assistant to configure, run, customize, schedule, and extend Horizon |
-
-## Supported By
-
-Horizon is an open-source project maintained in spare time. If you'd like to support the project or be listed here, feel free to [open an issue](https://github.com/Thysrael/Horizon/issues/new) or [email me](mailto:thysrael@163.com).
-
-| Supporter | Details |
-|-----------|---------|
-| [<img src="docs/assets/modelflare-logo.png" alt="Modelflare" width="220" />](https://modelflare.dev/sign-up?utm_source=github&utm_campaign=horizon) | Thanks to Modelflare for sponsoring this project! Modelflare: Full strength, stable, nothing watered down. Global SOTA models at a lower cost. Operated by US-based Havenbyte LLC, Modelflare supports GPT, Claude, Gemini, Grok, and other leading models through common compatible protocols, plus 40+ image and video models.<br><br>Cache compensation is a highlight: selected OpenAI groups (price-first, stable, and premium) guarantee daily cache hit rates of 65%, 75%, or 85%, and if eligible requests fall short, Modelflare refunds the difference, visible on the usage dashboard after settlement.<br><br>Special offers: a single top-up of US$20 unlocks the GPT discount group at a 0.015x price multiplier, and a single top-up of US$50 unlocks the Claude discount group at a 0.03x multiplier. Register via [this exclusive link](https://modelflare.dev/sign-up?utm_source=github&utm_campaign=horizon) to get started. |
-| [<img src="docs/assets/compshare-logo.png" alt="Compshare / 优云智算" width="220" />](https://www.compshare.cn/?ytag=GPU_YY_git_Horizon) | Compshare currently supports Horizon. Compshare is UCloud's AI cloud platform, offering cost-effective monthly and pay-as-you-go domestic model agent plans starting from RMB 49/month, as well as stable officially relayed overseas models. It supports Claude Code, Codex, and API usage, with enterprise-grade high concurrency, 24/7 technical support, and self-service invoicing.<br><br>Register through their [link](https://www.compshare.cn/?ytag=GPU_YY_git_Horizon) to receive a free RMB 5 trial credit. |
-| [<img src="docs/assets/ofoxai-logo.svg" alt="OfoxAI" width="220" />](https://ofox.ai/?utm_source=github&utm_medium=sponsorship&utm_content=horizon) | OfoxAI is a unified AI API platform bringing together text, image, and video models from multiple providers. With OpenAI-compatible endpoints and native Anthropic and Gemini interfaces, developers can access models for AI applications, agents, and content creation through one platform.<br><br>[Explore OfoxAI models and APIs →](https://ofox.ai/?utm_source=github&utm_medium=sponsorship&utm_content=horizon) |
-| [<img src="docs/assets/astraflow-logo.png" alt="AstraFlow" width="100" />](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_Horizon) | Thanks to AstraFlow for sponsoring Horizon! AstraFlow is UCloud's model platform, bringing together 200+ leading AI models and video generation models for text and video creation in one place. It offers per-key billing and detailed usage records.<br><br>Exclusive offer for Horizon users: [claim RMB 50 in compute credits](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_Horizon) to try model APIs and content creation. |
-| <a href="https://apixo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=brand_mention" target="_blank"><img src="docs/assets/apixo-ai-stacked-on-black.png" width="90" alt="APIXO AI: All-in-One AI Video Maker & Multimodal Creation Platform"></a> | **[APIXO AI](https://apixo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=brand_mention): All-in-One AI Video Maker & Multimodal Creation Platform**<br>Create 4K cinematic videos and high-fidelity visuals easily on the web, or scale via robust enterprise APIs.<br>🔥 **[Seedream 5.5](https://apixo.ai/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=seedream_5_5) Text-to-Image API: 30% OFF official rate, from $0.014/image!**<br>Seamlessly integrated with Seedance 2.5 video generation.<br>👉 **[Explore APIXO Black Friday Deals & Free Credits →](https://apixo.ai/deals/black-friday?utm_source=github&utm_medium=sponsorship&utm_content=black_friday)** |
-| [<img src="docs/assets/apinebula-logo.png" alt="APINEBULA" width="220" />](https://apinebula.cc/ref/2135f66b60761eb2) | Thanks to APINEBULA for sponsoring Horizon! APINEBULA is an enterprise AI platform from galaxydvd. Developers, teams, and businesses can access full versions of Claude, GPT, Gemini, and other leading models through a single API. Rates start at 6% of list price, with a limited-time rate of 4.7% of list price for 6.3Astra. APINEBULA supports high concurrency, enterprise contracts, corporate bank transfers, and invoicing.<br><br>[Sign up through this link](https://apinebula.cc/ref/2135f66b60761eb2) and enter the code `Horizon` when you top up to get **10% off**. |
-
-## Community
-
-Join the Horizon QQ community to share sources, profiles, and deployment tips with other users and developers.
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <strong>Group 1 (full)</strong><br />
-      <img src="docs/assets/qq-group.png" alt="QR code for Horizon QQ group 1106121909" width="240" height="240" />
-      <br />
-      <strong>QQ group: 1106121909</strong>
-    </td>
-    <td align="center">
-      <strong>Group 2 (open)</strong><br />
-      <img src="docs/assets/qq-group-2.png" alt="QR code for Horizon QQ group 1139539935" width="240" height="240" />
-      <br />
-      <strong>QQ group: 1139539935</strong>
-    </td>
-  </tr>
-</table>
-
-<p align="center">To join Group 2, scan its QR code with QQ or search for 1139539935.</p>
-
-### Community Projects
-
-Projects built around Horizon by its users, maintained by their own authors:
-
-- [MastHead](https://github.com/ianewsfr-a11y/masthead): a local web console for Horizon. Create and edit domains, run the pipeline stage by stage, and see why each story was kept, merged, or dropped.
-- [Hovq](https://github.com/DEGSOL/HorizonManager): an Android companion for self-hosted Horizon. Connects to your VPS over SSH, installs Horizon on Ubuntu Server 24.04 LTS or Debian 12, manages sources and schedules, and notifies you when a new digest is ready.
-
-### Share Sources
-
-Found a high-signal RSS feed, subreddit, GitHub repo, or Telegram channel worth following? Share it with the community at **[horizon1123.top](https://horizon1123.top)**.
-
-## Contributing
-
-Contributions—including custom profiles, scrapers, extractors, and bug fixes—are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-## Acknowledgements
-
-- Special thanks to [LINUX.DO](https://linux.do/) for providing a promotion platform.
-- Special thanks to [HelloGitHub](https://hellogithub.com/) for valuable guidance and suggestions.
-- Special thanks to [AIGC Link](https://xhslink.com/m/80ngts127cA) for the promotions on XiaoHongShu.
-
-## License
-
-[MIT](LICENSE)
+项目使用 MIT License。上游软件的版权和许可证见 [`LICENSE`](LICENSE)；本 README 说明的是 `creator-radar` 这个频道实例的定位、配置和运行方式。
