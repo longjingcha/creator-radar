@@ -22,7 +22,7 @@ Ce schéma présente l’architecture générale. L’accès à chaque plateform
 
 ## Installation et déploiement
 
-La tâche de production s’exécute sur un runner Ubuntu de GitHub Actions, avec un lancement planifié chaque jour à 6 h 07, heure de Pékin. Votre ordinateur n’a pas besoin de rester allumé. Conservez l’identifiant du service d’IA et la session WeChat dans les paramètres sécurisés de GitHub Actions ; ne publiez jamais leurs valeurs dans le dépôt.
+La tâche de production s’exécute sur un runner Ubuntu de GitHub Actions, avec un lancement planifié chaque jour à 1 h 07 et 8 h 07, heure de Pékin. Votre ordinateur n’a pas besoin de rester allumé. Conservez l’identifiant du service d’IA et la session WeChat dans les paramètres sécurisés de GitHub Actions ; ne publiez jamais leurs valeurs dans le dépôt.
 
 Pour Ubuntu, installez Git, Python 3.12 et `uv`, clonez le dépôt puis lancez `uv sync --locked`. Copiez `data/config.github.json` vers un `data/config.json` local ignoré par Git, configurez l’identifiant d’IA dans votre environnement privé, connectez WeChat avec `uv run horizon-wechat login`, puis testez avec `uv run --locked python -m scripts.production run`.
 
