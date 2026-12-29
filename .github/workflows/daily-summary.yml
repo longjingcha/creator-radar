@@ -2,9 +2,10 @@ name: Daily Horizon Summary
 
 on:
   schedule:
-    # 22:07 UTC = 06:07 Asia/Shanghai on the following calendar day; offset from the hour to reduce schedule contention.
+    # 17:07 UTC = 01:07 Asia/Shanghai; 00:07 UTC = 08:07 Asia/Shanghai. Both runs are offset from the hour to reduce schedule contention.
     # Hosted schedules may be delayed; this is the start time, not delivery SLA.
-    - cron: '7 22 * * *'
+    - cron: '7 17 * * *'
+    - cron: '7 0 * * *'
   workflow_dispatch:
 
 permissions:

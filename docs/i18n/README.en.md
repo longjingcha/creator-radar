@@ -22,7 +22,7 @@ This diagram shows the general architecture. Access to a specific platform depen
 
 ## Install and deploy
 
-The production workflow runs on GitHub Actions’ Ubuntu runner and is scheduled for 06:07 Beijing time every day. Your personal computer does not need to stay on. Store the AI service credential and WeChat login session in GitHub Actions secure settings; never commit credential values to a public repository.
+The production workflow runs on GitHub Actions’ Ubuntu runner and is scheduled for 01:07 and 08:07 Beijing time every day. Your personal computer does not need to stay on. Store the AI service credential and WeChat login session in GitHub Actions secure settings; never commit credential values to a public repository.
 
 For local Ubuntu use, install Git, Python 3.12, and `uv`; clone the repository and run `uv sync --locked`. Copy `data/config.github.json` to a private local `data/config.json`, configure your AI credential in your local environment, run `uv run horizon-wechat login`, then test with `uv run --locked python -m scripts.production run`.
 

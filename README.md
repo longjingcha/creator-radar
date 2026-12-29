@@ -8,7 +8,7 @@
 
 <p><strong>语言 / Language:</strong> <a href="README.md">简体中文</a> · <a href="docs/i18n/README.en.md">English</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.hi.md">हिन्दी</a> · <a href="docs/i18n/README.ko.md">한국어</a></p>
 
-[![Daily briefing](https://img.shields.io/badge/Schedule-06%3A07%20Asia%2FShanghai-blue?style=flat-square)](#运行方式)
+[![Daily briefing](https://img.shields.io/badge/Schedule-01%3A07%20and%2008%3A07%20Asia%2FShanghai-blue?style=flat-square)](#运行方式)
 [![GitHub Actions](https://github.com/longjingcha/creator-radar/actions/workflows/daily-summary.yml/badge.svg?branch=main)](https://github.com/longjingcha/creator-radar/actions/workflows/daily-summary.yml)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
@@ -61,7 +61,7 @@
 
 ## 运行方式
 
-这个仓库的生产任务跑在 GitHub 提供的 Ubuntu runner 上，不依赖个人电脑开机。工作流计划在**北京时间每天 06:07**启动；GitHub Actions 的排队可能让实际启动晚一些。
+这个仓库的生产任务跑在 GitHub 提供的 Ubuntu runner 上，不依赖个人电脑开机。工作流计划在**北京时间每天 01:07 和 08:07**各启动一次；GitHub Actions 的排队可能让实际启动晚一些。
 
 仓库所有者在 **Settings → Secrets and variables → Actions** 中配置以下项目：
 
@@ -111,7 +111,7 @@ uv run --locked python -m scripts.production run
 
 1. 按工作流说明，在 **Settings → Secrets and variables → Actions** 配置所需的安全项和定时开关。
 2. 在 **Actions** 选中 **Daily Horizon Summary**，点 **Run workflow** 手动运行一次。
-3. 查看步骤是否成功以及微信是否收到完整简报。确认后，每天北京时间 06:07 自动启动，无须保持个人电脑开机。
+3. 查看步骤是否成功以及微信是否收到完整简报。确认后，每天北京时间 01:07 和 08:07 各自动启动一次，无须保持个人电脑开机。
 
 工作流先取回加密的运行状态，再采集、分析、生成和推送；成功后保存更新过的加密状态。日志只应记录处理结果，不应打印密钥或完整会话。运行失败时在 Actions 对应的 run 中查看哪一步报错；定时任务是否实际启动也以 Actions 记录为准。
 
@@ -144,7 +144,7 @@ uv run --locked python -m scripts.production run
 ```text
 profiles/ai-creator/              # 频道栏目规则
 data/config.github.json           # GitHub Actions 使用的生产参数
-.github/workflows/daily-summary.yml # 每日 06:07（北京时间）任务
+.github/workflows/daily-summary.yml # 每日 01:07 和 08:07（北京时间）任务
 scripts/production.py             # 生产运行、加密状态恢复与保存
 ```
 
