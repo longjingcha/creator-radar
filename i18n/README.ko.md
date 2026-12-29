@@ -22,7 +22,7 @@
 
 ## 설치 및 배포
 
-프로덕션 작업은 GitHub Actions Ubuntu runner에서 실행되며 매일 베이징 시간 오전 6시로 예약되어 있습니다. 개인 컴퓨터를 켜둘 필요는 없습니다. AI 서비스 인증 정보와 WeChat 로그인 세션은 GitHub Actions의 보안 설정에 저장하고 실제 값을 공개 저장소에 커밋하지 마세요.
+프로덕션 작업은 GitHub Actions Ubuntu runner에서 실행되며 매일 베이징 시간 오전 6시 7분으로 예약되어 있습니다. 개인 컴퓨터를 켜둘 필요는 없습니다. AI 서비스 인증 정보와 WeChat 로그인 세션은 GitHub Actions의 보안 설정에 저장하고 실제 값을 공개 저장소에 커밋하지 마세요.
 
 Ubuntu에서 Git, Python 3.12, `uv`를 준비하고 저장소를 clone한 뒤 `uv sync --locked`를 실행합니다. `data/config.github.json`을 Git에서 제외되는 로컬 `data/config.json`으로 복사하고 AI 인증 정보는 개인 환경에만 설정합니다. `uv run horizon-wechat login`으로 WeChat에 로그인한 후 `uv run --locked python -m scripts.production run`으로 테스트하세요.
 

@@ -22,7 +22,7 @@
 
 ## 安装与部署
 
-生产任务在 GitHub Actions 的 Ubuntu runner 上按北京时间每天早上 6 点计划运行，不依赖个人电脑开机。AI 服务凭据和微信登录会话通过 GitHub Actions 的安全设置提供，不提交到公开仓库。
+生产任务在 GitHub Actions 的 Ubuntu runner 上按北京时间每天早上 6:07 计划运行，不依赖个人电脑开机。AI 服务凭据和微信登录会话通过 GitHub Actions 的安全设置提供，不提交到公开仓库。
 
 Ubuntu 本机运行：准备 Git、Python 3.12 和 `uv`，克隆仓库，执行 `uv sync --locked`；把 `data/config.github.json` 复制为本地 `data/config.json`，在本机私有环境设置 AI 服务凭据；运行 `uv run horizon-wechat login` 登录微信，再运行 `uv run --locked python -m scripts.production run` 试跑。
 

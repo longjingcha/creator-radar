@@ -22,7 +22,7 @@
 
 ## इंस्टॉल और डिप्लॉय
 
-प्रोडक्शन वर्कफ़्लो GitHub Actions के Ubuntu runner पर चलता है और हर दिन बीजिंग समय सुबह 6 बजे के लिए निर्धारित है। आपका कंप्यूटर चालू रखना ज़रूरी नहीं है। AI सेवा की क्रेडेंशियल और WeChat लॉगिन सेशन GitHub Actions की सुरक्षित सेटिंग में रखें; उनकी असली वैल्यू सार्वजनिक repository में commit न करें।
+प्रोडक्शन वर्कफ़्लो GitHub Actions के Ubuntu runner पर चलता है और हर दिन बीजिंग समय सुबह 6:07 बजे के लिए निर्धारित है। आपका कंप्यूटर चालू रखना ज़रूरी नहीं है। AI सेवा की क्रेडेंशियल और WeChat लॉगिन सेशन GitHub Actions की सुरक्षित सेटिंग में रखें; उनकी असली वैल्यू सार्वजनिक repository में commit न करें।
 
 Ubuntu पर Git, Python 3.12 और `uv` इंस्टॉल करें, repository clone करके `uv sync --locked` चलाएँ। `data/config.github.json` को स्थानीय, Git से अनदेखी `data/config.json` में कॉपी करें और AI क्रेडेंशियल केवल निजी वातावरण में सेट करें। WeChat लॉगिन के लिए `uv run horizon-wechat login`, फिर परीक्षण के लिए `uv run --locked python -m scripts.production run` चलाएँ।
 

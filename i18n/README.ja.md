@@ -22,7 +22,7 @@
 
 ## インストールとデプロイ
 
-本番ワークフローはGitHub ActionsのUbuntu runnerで、北京時間の毎朝6時に実行予定です。個人のPCを起動したままにする必要はありません。AIサービスの認証情報とWeChatのログインセッションはGitHub Actionsの安全な設定に保存し、公開リポジトリへ値をコミットしないでください。
+本番ワークフローはGitHub ActionsのUbuntu runnerで、北京時間の毎朝6時07分に実行予定です。個人のPCを起動したままにする必要はありません。AIサービスの認証情報とWeChatのログインセッションはGitHub Actionsの安全な設定に保存し、公開リポジトリへ値をコミットしないでください。
 
 Ubuntuで使う場合は、Git、Python 3.12、`uv`を用意し、リポジトリをcloneして`uv sync --locked`を実行します。`data/config.github.json`をローカル専用の`data/config.json`へコピーし、AI認証情報をローカル環境だけに設定します。`uv run horizon-wechat login`でWeChatにログインし、`uv run --locked python -m scripts.production run`で動作を試してください。
 
